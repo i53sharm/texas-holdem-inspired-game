@@ -8,7 +8,8 @@ def make_deck():
         for card in cards:
             card_type = suit+card
             deck.append(card_type)
-            random.shuffle(deck)
+
+    random.shuffle(deck)
 
     return deck
 
