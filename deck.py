@@ -82,7 +82,6 @@ def full_house(deal):
             if number != matched and number[1:] == matched[1:]:
                 count+=1
 
-    #count has to be 8 because with the current logic with three of a kind count has to be 6 then with one pair count is 2
     if count==8:
         return True
     else:
