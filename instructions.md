@@ -8,7 +8,7 @@ firstly some things to understand:
 
     2. You start with a 100 chips.
 
-    3. Computer opponents also start with the same number of chips. You will be playing against 2 computers
+    3. Computer opponents also start with the same number of chips. You will be playing against 1 opponent
 
 Because this is a digital poker game it will work a bit differently than the regular games you see
 Lets go into the rules,

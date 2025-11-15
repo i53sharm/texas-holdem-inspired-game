@@ -1,7 +1,7 @@
 import random
 
 def make_deck():
-    suits = ["H", "D", "C,", "S"]
+    suits = ["H", "D", "C", "S"]
     cards = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A"]
     deck = []
     for suit in suits:
@@ -14,13 +14,13 @@ def make_deck():
     return deck
 
 def deal(deck, num_dealing=5):
-    deal =[]
+    deal = []
 
-    if num_dealing>len(deck):
+    if num_dealing > len(deck):
         return "Not enough cards in deck"
-    
-    for i in range(5):
-        deal += deck[i]
+
+    for i in range(num_dealing):
+        deal.append(deck.pop(0))
 
     return deal
 
@@ -97,11 +97,11 @@ def flush(deal):
     return True
 
 
-#fix logic with this function
 def straight(deal):
     royal_values = [["J",11], ["Q",12], ["K",13], ["A",14]]
     order_royals = []
     order_final = []
+
     for number in deal:
         order_royals.append(number[1:])
     
@@ -109,48 +109,77 @@ def straight(deal):
         for royal_vals in royal_values:
             if value == royal_vals[0]:
                 order_final.append(royal_vals[1])
-            else:
-                order_final.append(value)
+                break
+        else:
+            order_final.append(int(value))
+
+    order_final.sort()
+
+    for i in range(len(order_final)-1):
+        if order_final[i+1] - order_final[i] != 1:
+            return False
+    return True
+
+
+
 
 def straight_flush(deal):
-    royal_values = [["J",11], ["Q",12], ["K",13], ["A",14]]
-    order_royals = []
-    order_final = []
-    for number in deal:
-        order_royals.append(number[1:])
-    
-    for value in order_royals:
-        for royal_vals in royal_values:
-            if value == royal_vals[0]:
-                order_final.append(royal_vals[1])
-            else:
-                order_final.append(value)
+    if straight(deal) and flush(deal):
+        return True
+    else:
+        return False
 
 #write later after fixing straight & straight_flush
-def royal_flush():
-    pass
+def royal_flush(deal):
+    if flush(deal):
+        royal_ranks = [10, 11, 12, 13, 14]
+        order_royals = []
+
+        for number in deal:
+            order_royals.append(number[1:])
+
+        order_final = []
+        for value in order_royals:
+            if value == "J":
+                order_final.append(11)
+            elif value == "Q":
+                order_final.append(12)
+            elif value == "K":
+                order_final.append(13)
+            elif value == "A":
+                order_final.append(14)
+            else:
+                order_final.append(int(value)) #should be 10 for it to be true
+
+        order_final.sort()
+
+        if order_final == royal_ranks:
+            return True
+        else:
+            return False
+
 
 def get_hand_rank(deal):
     if royal_flush(deal):
-        return "Royal Flush", 10
+        return ["Royal Flush", 10]
     elif straight_flush(deal):
-        return "Straight Flush", 9
+        return ["Straight Flush", 9]
     elif four_of_a_kind(deal):
-        return "Four of a Kind", 8
+        return ["Four of a Kind", 8]
     elif full_house(deal):
-        return "Full House", 7
+        return ["Full House", 7]
     elif flush(deal):
-        return "Flush", 6
+        return ["Flush", 6]
     elif straight(deal):
-        return "Straight", 5
+        return ["Straight", 5]
     elif three_of_a_kind(deal):
-        return "Three of a Kind", 4
+        return ["Three of a Kind", 4]
     elif two_pair(deal):
-        return "Two Pair", 3
+        return ["Two Pair", 3]
     elif one_pair(deal):
-        return "One Pair", 2
+        return ["One Pair", 2]
     else:
-        return "High Card", 1
+        return ["High Card", 1]
 
 def winner(user_name, user_deck, comp1_name, computer_1, comp2_name, computer_2):
     user_hand_info = get_hand_rank(user_deck)
