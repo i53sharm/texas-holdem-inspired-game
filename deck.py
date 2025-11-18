@@ -23,11 +23,7 @@ def deal(deck, num_dealing=5):
         deal.append(deck.pop(0))
 
     return deal
-
-def high_card(deal):
-    pass
         
-
 def one_pair(deal):
     count = 0
     for number in deal:
@@ -75,7 +71,6 @@ def four_of_a_kind(deal):
     else:
         return False
 
-
 def full_house(deal):
     count = 0
     for number in deal:
@@ -119,9 +114,6 @@ def straight(deal):
         if order_final[i+1] - order_final[i] != 1:
             return False
     return True
-
-
-
 
 def straight_flush(deal):
     if straight(deal) and flush(deal):
@@ -181,31 +173,18 @@ def get_hand_rank(deal):
     else:
         return ["High Card", 1]
 
-def winner(user_name, user_deck, comp1_name, computer_1, comp2_name, computer_2):
+def winner(user_name, user_deck, comp_name, computer_1):
     user_hand_info = get_hand_rank(user_deck)
     comp1_hand_info = get_hand_rank(computer_1)
-    comp2_hand_info = get_hand_rank(computer_2)
-
     user_hand = user_hand_info[0]
     user_score = user_hand_info[1]
 
-    comp1_hand = comp1_hand_info[0]
-    comp1_score = comp1_hand_info[1]
+    comp_hand = comp1_hand_info[0]
+    comp_score = comp1_hand_info[1]
 
-    comp2_hand = comp2_hand_info[0]
-    comp2_score = comp2_hand_info[1]
-    if user_score > comp1_score and user_score > comp2_score:
-        return [user_name, user_name]
-    elif comp1_score > user_score and comp1_score > comp2_score:
-        return [comp1_name, comp1_name]
-    elif comp2_score > user_score and comp2_score > comp1_score:
-        return [comp2_name, comp2_hand]
-    elif user_score == comp1_score and user_score > comp2_score:
-        return [["user", user_hand], [comp1_name, comp1_hand]]
-    elif user_score == comp2_score and user_score > comp1_score:
-        return [["user", user_hand], [comp2_name, comp2_hand]]
-    elif comp1_score == comp2_score and comp1_score > user_score:
-        return [[comp1_name, comp1_hand], [comp2_name, comp2_hand]]
-    elif user_score == comp1_score == comp2_score:
-        return [[user_name, user_hand], [comp1_name, comp1_hand], [comp2_name, comp2_hand]]
-    
+    if user_score > comp_score:
+        return [user_name]
+    elif comp_score > user_score:
+        return [comp_name]
+    else:
+        return [[user_name, user_hand], [comp_name, comp_hand]]
