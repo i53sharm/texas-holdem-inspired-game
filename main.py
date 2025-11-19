@@ -32,7 +32,7 @@ def user_bet(user_chips, current_bet):
                 total_needed = current_bet + raise_amount
                 if total_needed > user_chips:
                     print(f"You need {total_needed} total but only have {user_chips} chips.")
-                elif raise_amount <= 0:
+                elif raise_amount < 0:
                     print("Raise must be positive.")
                 else:
                     break
@@ -69,22 +69,24 @@ def round(game_deck, user_chips, comp_chips, round_num, player_name):
     user_score = deck.get_hand_rank(user_hand)[1]
     comp_hand_name = deck.get_hand_rank(comp_hand)[0]
     comp_score = deck.get_hand_rank(comp_hand)[1]
-
+    
     #10 is blind amount
     curr_bet = 10
-    user_chips -= curr_bet
-    comp_chips -= curr_bet
-    pot = curr_bet * 2
-
-    if user_chips < 0:
+    if user_chips <= 0:
         print("You don't have enough for blind!")
         user_chips += curr_bet
         return [user_chips, comp_chips]
     
-    if comp_chips < 0:
+    if comp_chips <= 0:
         print("PKdude doesn't have enough for blind!")
         comp_chips += curr_bet
         return [user_chips, comp_chips]
+    
+
+    user_chips -= curr_bet
+    comp_chips -= curr_bet
+    pot = curr_bet * 2
+
 
     user_vals = user_bet(user_chips, 0)
     user_choice = user_vals[0]

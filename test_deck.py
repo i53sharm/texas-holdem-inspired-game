@@ -6,15 +6,14 @@ def test_make_deck_unique_cards():
     the_deck = deck.make_deck()
     assert len(the_deck) == 52
     assert len(set(the_deck)) == 52
-    
 
 def test_one_pair():
     hand = ["H2", "D2", "C5", "S7", "H9"]
     assert deck.one_pair(hand) == True
 
 def test_deal_works():
-    deck = deck.make_deck()
-    hand = deck.deal(deck, 5)
+    test_deck = deck.make_deck()
+    hand = deck.deal(test_deck, 5)
     assert len(hand) == 5
 
 def test_deal_not_enough_cards():

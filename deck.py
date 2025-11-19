@@ -147,6 +147,8 @@ def royal_flush(deal):
             return True
         else:
             return False
+    else:
+        return False
 
 def get_hand_rank(deal):
     if royal_flush(deal):
