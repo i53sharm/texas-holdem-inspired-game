@@ -14,7 +14,7 @@ Because this is a digital poker game it will work a bit differently than the reg
 Lets go into the rules,
 
     1. Each player is dealt 5 cards randomly from a shuffled deck.
-    2. You can choose things  like check, bet, or fold. As you would in any poker game
+    2. You can choose things  like call or raise as the bot will never raise. It will only fold or match your bets.
     3. After the betting is done, all hands are revealed from the user and both computers.
     4. My program will then calculate each hand and determine winner based on hand strength
     5. Winner takes the pot and next round will begin

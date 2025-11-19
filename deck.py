@@ -35,6 +35,7 @@ def one_pair(deal):
         return True
     else:
         return False
+    
 def two_pair(deal):
     count = 0
     for number in deal:
@@ -88,9 +89,7 @@ def flush(deal):
         for matched in deal:
             if card[0]!=matched[0]:
                 return False
-            
     return True
-
 
 def straight(deal):
     royal_values = [["J",11], ["Q",12], ["K",13], ["A",14]]
@@ -121,7 +120,6 @@ def straight_flush(deal):
     else:
         return False
 
-#write later after fixing straight & straight_flush
 def royal_flush(deal):
     if flush(deal):
         royal_ranks = [10, 11, 12, 13, 14]
@@ -150,7 +148,6 @@ def royal_flush(deal):
         else:
             return False
 
-
 def get_hand_rank(deal):
     if royal_flush(deal):
         return ["Royal Flush", 10]
@@ -178,13 +175,12 @@ def winner(user_name, user_deck, comp_name, computer_1):
     comp1_hand_info = get_hand_rank(computer_1)
     user_hand = user_hand_info[0]
     user_score = user_hand_info[1]
-
     comp_hand = comp1_hand_info[0]
     comp_score = comp1_hand_info[1]
 
     if user_score > comp_score:
-        return [user_name]
+        return user_name
     elif comp_score > user_score:
-        return [comp_name]
+        return comp_name
     else:
         return [[user_name, user_hand], [comp_name, comp_hand]]
