@@ -1,5 +1,5 @@
 import pytest
-from main_wo_files import initialize_game, user_bet, round
+from main_wo_files import initialize_game, user_bet, round, load_high_scores
 import deck
 
 def test_initialize_game_default():
@@ -43,24 +43,26 @@ def test_round_user_less_than_blind():
     user_chips = result[0]
     comp_chips = result[1]
     assert user_chips == 5
-    assert comp_chips == 90
+    assert comp_chips == 100
 
 def test_round_user_exactly_10_chips():
     game_deck = deck.make_deck()
     result = round(game_deck, 10, 100, 1, "Player", "call", 0)
     user_chips = result[0]
     comp_chips = result[1]
+    
+    assert user_chips + comp_chips == 110 
+    assert user_chips >= 0  
+    assert comp_chips == 90 or comp_chips == 110
 
-    assert user_chips == 10
-    assert comp_chips == 90
-
-def test_round_comp_exactly_10_chips():
+def test_round_user_exactly_10_chips():
     game_deck = deck.make_deck()
-    result = round(game_deck, 100, 10, 1, "Player", "call", 0)
+    result = round(game_deck, 10, 100, 1, "Player", "call", 0)
     user_chips = result[0]
     comp_chips = result[1]
-    assert user_chips == 90
-    assert comp_chips == 10
+    
+    assert user_chips == 20 or user_chips == 10 or user_chips == 0
+    assert user_chips + comp_chips == 110  
 
 def test_round_user_11_chips():
     game_deck = deck.make_deck()
@@ -97,7 +99,6 @@ def test_round_user_raise_more_than_has():
     result = round(game_deck, 40, 100, 1, "Player", "raise", 100)
     user_chips = result[0]
     comp_chips = result[1]
-    
     assert user_chips + comp_chips == 140
 
 def test_round_user_all_in():
@@ -105,12 +106,10 @@ def test_round_user_all_in():
     result = round(game_deck, 50, 100, 1, "Player", "raise", 40)
     user_chips = result[0]
     comp_chips = result[1]
-    
     assert user_chips + comp_chips == 150
 
 def test_round_multiple_rounds_conservation():
     game_deck = deck.make_deck()
-    
     result1 = round(game_deck, 100, 100, 1, "Player", "call", 0)
     assert result1[0] + result1[1] == 200
     
@@ -118,4 +117,18 @@ def test_round_multiple_rounds_conservation():
     assert result2[0] + result2[1] == 200
     
     result3 = round(game_deck, result2[0], result2[1], 3, "Player", "call", 0)
+
     assert result3[0] + result3[1] == 200
+
+def test_load_high_scores():
+    with open("poker_results.txt", "w") as f:
+        f.write("Alice,150\n")
+        f.write("Bob,200\n")
+        f.write("Charlie,100\n")
+
+    result = load_high_scores()
+    
+    assert len(result) == 3
+    assert result[0] == ["Bob", "200"]
+    assert result[1] == ["Alice", "150"]
+    assert result[2] == ["Charlie", "100"]

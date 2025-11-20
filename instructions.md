@@ -1,23 +1,56 @@
 
 # Instructions
 
-Welcome to Ishaans Poker Game!
+Welcome to Ishaans Poker/Card Game!
+Overview:
+This is a simplified poker variant where you face off against PKdude (the computer opponent) in a best-of-5 series. Unlike traditional poker, both players receive their own private 5-card hands with no shared cards.
 
-firstly some things to understand:
+firstly some things to note:
     1. Enter your player name when prompted.
+        After entering your name, the top 5 high scores from previous games will be displayed
 
     2. You start with a 100 chips.
 
     3. Computer opponents also start with the same number of chips. You will be playing against 1 opponent
 
-Because this is a digital poker game it will work a bit differently than the regular games you see
-Lets go into the rules,
 
-    1. Each player is dealt 5 cards randomly from a shuffled deck.
-    2. You can choose things  like call or raise as the bot will never raise. It will only fold or match your bets.
-    3. After the betting is done, all hands are revealed from the user and both computers.
-    4. My program will then calculate each hand and determine winner based on hand strength
-    5. Winner takes the pot and next round will begin
-    6. The game will end until either ther user chooses to leave or until one of the three players run out of chips
+Each of the 5 rounds follows this play style:
 
-rough for now will edit as I write more code
+Big Blind Payment
+
+    Both players automatically pay 10 chips as like a blind
+    This creates the initial pot of 20 chips
+    If either you or PKDUDE has fewer than 10 chips, they cannot play and the game ends
+
+Deal Phase
+
+    You receive 5 random cards from a 52card deck
+    PKdude also receives 5 random cards (which are hidden from you)
+    All cards are private, meaning you won't see PKDUDE cards until showdown
+
+Betting Phase
+
+    You see your 5 cards and current chip counter for you and PKDUDE before blind
+    You have two betting options:
+
+    Call: Match the current bet (initially at 0 after the blind)
+    Raise: Increase the bet by adding more chips to the pot, the limit is your chip amount
+
+    PKdude will respond to your action:
+
+    PKdude will either call by matching your bet or fold 
+    PKdude will never raise
+
+Showdown
+
+    Both hands are shown and its time for the big reveal
+    The program automatically evaluates each hand using standard poker hand rankings
+    The player with the stronger hand wins the entire pot
+    In case of a tie (same hand rank), the pot is split
+
+Next Round
+
+    Chips are updated
+    If the deck has fewer than 10 cards remaining, a new deck is made and shuffled
+
+

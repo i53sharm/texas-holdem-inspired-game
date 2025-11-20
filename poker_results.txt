@@ -1,5 +1,3 @@
-Ishaan,150
-js,140
-Ishaan,140
-ishaan,150
-ishaan,140
+Alice,150
+Bob,200
+Charlie,100

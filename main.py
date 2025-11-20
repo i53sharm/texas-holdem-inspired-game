@@ -60,7 +60,7 @@ def load_high_scores():
         print(scores_overall[i])
 
 def round(game_deck, user_chips, comp_chips, round_num, player_name):
-    print(f"Round {round_num} starting")
+    print(f"Round {round_num} starting, deducting 10 chips for big blind buy in")
     user_hand = deck.deal(game_deck)
     comp_hand = deck.deal(game_deck)
 
@@ -101,7 +101,9 @@ def round(game_deck, user_chips, comp_chips, round_num, player_name):
         if user_amount > user_chips:
             print("You cannot raise more chips than you have. Going all-in instead.")
             user_amount = user_chips
-
+        if user_amount> comp_chips:
+            print("You cannot raise more chips than the computer has.")
+            user_amount = comp_chips
         user_chips -= user_amount
         pot += user_amount
         curr_bet = user_amount
@@ -144,8 +146,9 @@ def round(game_deck, user_chips, comp_chips, round_num, player_name):
             comp_chips += pot
     else:
         print(f"It's a tie, Both players have {round_winner[0][1]}")
-        user_chips += pot // 2
-        comp_chips += pot // 2
+        split = pot // 2
+        user_chips += split
+        comp_chips += (pot - split)
 
     return [user_chips, comp_chips]
 

@@ -21,7 +21,26 @@ def user_bet(user_chips, current_bet, forced_action, forced_amount):
 
 
 def load_high_scores():
-    return []
+    with open("poker_results.txt", "r") as file:
+        lines = file.readlines()
+    
+    scores_overall = []
+    for line in lines:
+        parts = line.strip().split(",")
+        scores_overall.append(parts)
+        
+    for i in range(len(scores_overall)):
+        for j in range(len(scores_overall) - 1):
+            if int(scores_overall[j][1]) < int(scores_overall[j + 1][1]):
+                temp = scores_overall[j]
+                scores_overall[j] = scores_overall[j + 1]
+                scores_overall[j + 1] = temp
+
+    print("\n The highscores are...")
+    for i in range(min(5, len(scores_overall))):
+        print(scores_overall[i])
+    
+    return scores_overall
 
 
 def round(game_deck, user_chips, comp_chips, round_num, player_name,
@@ -36,17 +55,21 @@ def round(game_deck, user_chips, comp_chips, round_num, player_name,
     comp_score = deck.get_hand_rank(comp_hand)[1]
 
     curr_bet = 10
+    
+    
+    if user_chips < curr_bet:
+        print("You don't have enough for blind!")
+        return [user_chips, comp_chips]
+    
+    if comp_chips < curr_bet:
+        print("PKdude doesn't have enough for blind!")
+        return [user_chips, comp_chips]
+    
+    
     user_chips -= curr_bet
     comp_chips -= curr_bet
     pot = curr_bet * 2
 
-    if user_chips <= 0:
-        user_chips += curr_bet
-        return [user_chips, comp_chips]
-    
-    if comp_chips <= 0:
-        comp_chips += curr_bet
-        return [user_chips, comp_chips]
 
     user_vals = user_bet(user_chips, 0, test_user_action, test_user_amount)
     user_choice = user_vals[0]
