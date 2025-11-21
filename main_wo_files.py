@@ -56,16 +56,11 @@ def round(game_deck, user_chips, comp_chips, round_num, player_name,
 
     curr_bet = 10
     
-    
     if user_chips < curr_bet:
-        print("You don't have enough for blind!")
         return [user_chips, comp_chips]
-    
     if comp_chips < curr_bet:
-        print("PKdude doesn't have enough for blind!")
         return [user_chips, comp_chips]
-    
-    
+
     user_chips -= curr_bet
     comp_chips -= curr_bet
     pot = curr_bet * 2
@@ -78,6 +73,8 @@ def round(game_deck, user_chips, comp_chips, round_num, player_name,
     if user_choice == "raise":
         if user_amount > user_chips:
             user_amount = user_chips
+        if user_amount > comp_chips:
+            user_amount = comp_chips
         user_chips -= user_amount
         pot += user_amount
         curr_bet = user_amount
@@ -106,7 +103,8 @@ def round(game_deck, user_chips, comp_chips, round_num, player_name,
         else:
             comp_chips += pot
     else:
-        user_chips += pot // 2
-        comp_chips += pot // 2
+        split = pot // 2
+        user_chips += split
+        comp_chips += (pot - split)
 
     return [user_chips, comp_chips]

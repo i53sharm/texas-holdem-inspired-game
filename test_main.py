@@ -50,19 +50,17 @@ def test_round_user_exactly_10_chips():
     result = round(game_deck, 10, 100, 1, "Player", "call", 0)
     user_chips = result[0]
     comp_chips = result[1]
-    
     assert user_chips + comp_chips == 110 
     assert user_chips >= 0  
-    assert comp_chips == 90 or comp_chips == 110
+    assert user_chips == 20 or user_chips == 10 or user_chips == 0
 
-def test_round_user_exactly_10_chips():
+def test_round_comp_exactly_10_chips(): 
     game_deck = deck.make_deck()
-    result = round(game_deck, 10, 100, 1, "Player", "call", 0)
+    result = round(game_deck, 100, 10, 1, "Player", "call", 0)
     user_chips = result[0]
     comp_chips = result[1]
-    
-    assert user_chips == 20 or user_chips == 10 or user_chips == 0
-    assert user_chips + comp_chips == 110  
+    assert user_chips + comp_chips == 110
+    assert comp_chips >= 0
 
 def test_round_user_11_chips():
     game_deck = deck.make_deck()
@@ -85,7 +83,6 @@ def test_round_both_call_chip_conserved():
     user_chips = result[0]
     comp_chips = result[1]
     assert user_chips + comp_chips == 200
-
 
 def test_round_user_raise_max():
     game_deck = deck.make_deck()

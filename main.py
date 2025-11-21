@@ -7,7 +7,6 @@ def initialize_game(starting_chips=100):
     comp_chips = starting_chips
     return [game_deck, user_chips, comp_chips]
 
-
 def user_bet(user_chips, current_bet):
     actions = ["raise", "call"]
     raise_amount = 0
@@ -63,7 +62,7 @@ def round(game_deck, user_chips, comp_chips, round_num, player_name):
     print(f"Round {round_num} starting, deducting 10 chips for big blind buy in")
     user_hand = deck.deal(game_deck)
     comp_hand = deck.deal(game_deck)
-
+    
     print(f"{player_name}'s hand: {user_hand}")
     user_hand_name = deck.get_hand_rank(user_hand)[0]
     user_score = deck.get_hand_rank(user_hand)[1]
@@ -82,34 +81,29 @@ def round(game_deck, user_chips, comp_chips, round_num, player_name):
         comp_chips += curr_bet
         return [user_chips, comp_chips]
     
-
     user_chips -= curr_bet
     comp_chips -= curr_bet
     pot = curr_bet * 2
-
 
     user_vals = user_bet(user_chips, 0)
     user_choice = user_vals[0]
     user_amount = user_vals[1]
 
-
     if user_choice == "call":
         print(f"{player_name} calls")
 
-
     if user_choice == "raise":
         if user_amount > user_chips:
-            print("You cannot raise more chips than you have. Going all-in instead.")
+            print("You cannot raise more chips than you have. Going all-in instead. Good luck...")
             user_amount = user_chips
         if user_amount> comp_chips:
-            print("You cannot raise more chips than the computer has.")
+            print("You cannot raise more chips than the computer has :(")
             user_amount = comp_chips
         user_chips -= user_amount
         pot += user_amount
         curr_bet = user_amount
         print(f"{player_name} raised by {user_amount}, total bet is now {curr_bet}")
-
-    
+ 
     comp_result = computer_analyzer(comp_score, comp_chips, curr_bet)
     comp_choice = comp_result[0]
     bet_to_match = curr_bet
@@ -125,13 +119,11 @@ def round(game_deck, user_chips, comp_chips, round_num, player_name):
                 print("PKdude does not have enough to call and folds.")
                 user_chips += pot
                 return [user_chips, comp_chips]
-
             print(f"PKdude calls the bet of {bet_to_match}")
             comp_chips -= bet_to_match
             pot += bet_to_match
         else:
             print("PKdude checks")
-
 
     print(f"{player_name}'s hand is {user_hand} and is {user_hand_name}")
     print(f"PKdude's hand is {comp_hand} and is {comp_hand_name}")
@@ -149,7 +141,6 @@ def round(game_deck, user_chips, comp_chips, round_num, player_name):
         split = pot // 2
         user_chips += split
         comp_chips += (pot - split)
-
     return [user_chips, comp_chips]
 
 def main():

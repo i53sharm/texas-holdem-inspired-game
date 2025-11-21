@@ -5,9 +5,9 @@ def computer_analyzer(hand_score, chips, current_bet):
         return ["fold", 0]
         
     if hand_score == 1:
-        fold_percent = 76
+        fold_percent = 60
     elif hand_score == 2:
-        fold_percent = 50
+        fold_percent = 30
     elif hand_score == 3:
         fold_percent = 0
     elif hand_score == 4 or hand_score == 5:
