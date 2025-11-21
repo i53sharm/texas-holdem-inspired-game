@@ -2,8 +2,9 @@
 # Instructions
 
 Welcome to Ishaans Poker/Card Game!
+
 Overview:
-This is a simplified poker variant where you face off against PKdude (the computer opponent) in a best-of-5 series. Unlike traditional poker, both players receive their own private 5-card hands with no shared cards.
+This is a simple poker game where you face off against PKdude (the computer opponent) in a best-of-5 series. Unlike traditional poker, both players receive their own private 5-card hands with no shared cards. Its more of a mini card game with poker logic.
 
 firstly some things to note:
     1. Enter your player name when prompted.
@@ -14,7 +15,7 @@ firstly some things to note:
     3. Computer opponents also start with the same number of chips. You will be playing against 1 opponent
 
 
-Each of the 5 rounds follows this play style:
+Each of the 5 rounds follows this type of play style:
 
 Big Blind Payment
 
@@ -30,16 +31,20 @@ Deal Phase
 
 Betting Phase
 
-    You see your 5 cards and current chip counter for you and PKDUDE before blind
+    You see your 5 cards and current chip counter for you and PKDUDE after the blind has been deducted
     You have two betting options:
 
     Call: Match the current bet (initially at 0 after the blind)
-    Raise: Increase the bet by adding more chips to the pot, the limit is your chip amount
+    Raise: Increase the bet by adding more chips to the pot
+        You cannot raise more than your remaining chips, prompted to re-enter if so
+        You cannot raise more than PKdude's remaining chips
+        If you try to raise more than PKDUDE has, you'll match his all-in instead
+        In the case you have 0 chips and try to raise you must enter 0 as the raise amount and winner gets the pot of 20 from blind
 
     PKdude will respond to your action:
 
     PKdude will either call by matching your bet or fold 
-    PKdude will never raise
+    PKdude will never raise, don't underestimate him though...
 
 Showdown
 
@@ -52,5 +57,10 @@ Next Round
 
     Chips are updated
     If the deck has fewer than 10 cards remaining, a new deck is made and shuffled
+
+Winning the Game
+    The game ends after 5 rounds OR when either player runs out of chips
+    The player with more chips at the end wins
+    Only winners have their final chip count saved to the high scores list
 
 

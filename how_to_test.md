@@ -6,7 +6,7 @@ Heres how to test my code:
 The testing for my code is split into 2 main parts, the automated pytests and the manual tests.
 The project includes automated tests for most of the important logic in the game. These tests make sure the program works even without any user input. Testing the overall logic itself was pretty easy as I broke up the code in many different places and even rewrote the main file for testing.
 
-For automated testing, Open a terminal inside the project folder ---> Run the command: pytest filename
+For automated testing, Open a terminal inside the project folder ---> Run the command: pytest filename(must start with test)
 These tests ensure for these functions that:
 
 deck functions: Tests all different hand possibilities to see if returned true or false, tested winner to see if the value returned was the right rank, tested get_rank which should give the corresponding rank of hand with high card at 1.

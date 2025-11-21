@@ -71,8 +71,6 @@ def round(game_deck, user_chips, comp_chips, round_num, player_name,
     user_amount = user_vals[1]
 
     if user_choice == "raise":
-        if user_amount > user_chips:
-            user_amount = user_chips
         if user_amount > comp_chips:
             user_amount = comp_chips
         user_chips -= user_amount

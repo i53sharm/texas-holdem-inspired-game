@@ -102,7 +102,7 @@ For example, my computer logic really isn't that hard or complicated, there isn'
 
 Furthermore, the user is fully in control of the game and isn't really a split of control meaning it is very easy for a user to beat the computer.
 
-Lastly, I wish I could have made the code even more organize than it is right now. Although my deck.py function and test cases are well organized I feel like my main module is a bit messy and has too much going on in some areas. I would have loved to have the round function to be split up into numerous functions but I thought it would make more sense to have it all in one for pot tracking and overall flow.
+Lastly, I wish I could have made the code even more organized than it is right now. Although my deck.py function and test cases are well organized I feel like my main module is a bit messy and has too much going on in some areas. I would have loved to have the round function be split up into numerous functions but I thought it would make more sense to have it all in one for pot tracking and overall flow.
 
 Lessons Learned:
 The lessons I gained from this assignment are really transferable and made me a better coder than I was before. This project made me use the analytical side of coding, which helped me come up with solutions for hand logic and sorting. I learned to think about edge cases before they happen so the code stays stable while I write it. I also genuinely learned how to debug properly. In class, the bugs were small and easier to track if you had enough time. In a bigger project like this, it can be harder to see where a bug starts and what causes it, so learning how to find those issues was an important thing I took away from this project.

@@ -93,9 +93,6 @@ def round(game_deck, user_chips, comp_chips, round_num, player_name):
         print(f"{player_name} calls")
 
     if user_choice == "raise":
-        if user_amount > user_chips:
-            print("You cannot raise more chips than you have. Going all-in instead. Good luck...")
-            user_amount = user_chips
         if user_amount> comp_chips:
             print("You cannot raise more chips than the computer has :(")
             user_amount = comp_chips
