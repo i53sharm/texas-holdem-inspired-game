@@ -71,6 +71,7 @@ def round(game_deck, user_chips, comp_chips, round_num, player_name):
     
     #10 is blind amount
     curr_bet = 10
+    
     if user_chips <= 0:
         print("You don't have enough for blind!")
         user_chips += curr_bet
