@@ -2,3 +2,5 @@ Alice,150
 Bob,200
 Charlie,100
 big boss,200
+ishaan,125
+ishaan,135

@@ -1,4 +1,8 @@
 import pytest
+import sys
+import os
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
+
 import deck
 #would be annoying to have to import EVERY function so to solve this problem use the deck. to use functions from deck.py file
 
@@ -17,7 +21,7 @@ def test_deal_works():
     assert len(hand) == 5
 
 def test_deal_not_enough_cards():
-    assert deck.deal(["H2"], 5) == "Not enough cards in deck"
+    assert deck.deal(["H2"], 5) is None
 
 def test_one_pair_true():
     hand = ["H2", "D2", "C5", "S7", "H9"]

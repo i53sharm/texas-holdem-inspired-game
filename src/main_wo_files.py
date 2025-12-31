@@ -21,7 +21,9 @@ def user_bet(user_chips, current_bet, forced_action, forced_amount):
 
 
 def load_high_scores():
-    with open("poker_results.txt", "r") as file:
+    import os
+    poker_file = os.path.join(os.path.dirname(os.path.dirname(__file__)), "poker_results.txt")
+    with open(poker_file, "r") as file:
         lines = file.readlines()
     
     scores_overall = []
@@ -77,13 +79,38 @@ def round(game_deck, user_chips, comp_chips, round_num, player_name,
         pot += user_amount
         curr_bet = user_amount
 
-    comp_result = computer_analyzer(comp_score, comp_chips, curr_bet)
+    comp_result = computer_analyzer(comp_score, comp_chips, curr_bet, pot, user_chips, can_raise=True)
     comp_choice = comp_result[0]
+    comp_amount = comp_result[1]
     bet_to_match = curr_bet
 
     if comp_choice == "fold":
         user_chips += pot
         return [user_chips, comp_chips]
+
+    if comp_choice == "raise":
+        # Computer raises - add raise amount to current bet
+        comp_raise_amount = comp_amount
+        total_comp_bet = curr_bet + comp_raise_amount
+        
+        # Cap to available chips
+        if total_comp_bet > comp_chips:
+            total_comp_bet = comp_chips
+        if total_comp_bet > user_chips:
+            total_comp_bet = user_chips
+        
+        comp_chips -= total_comp_bet
+        pot += total_comp_bet
+        bet_to_match = total_comp_bet
+        
+        # For testing, assume user calls the raise (simplified)
+        if bet_to_match > user_chips:
+            # User can't call, computer wins
+            comp_chips += pot
+            return [user_chips, comp_chips]
+        
+        user_chips -= bet_to_match
+        pot += bet_to_match
 
     if comp_choice == "call":
         if bet_to_match > 0:

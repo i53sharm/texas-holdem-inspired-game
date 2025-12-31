@@ -14,15 +14,16 @@ def make_deck():
     return deck
 
 def deal(deck, num_dealing=5):
-    deal = []
+    """Deal cards from the deck. Returns list of cards or None if not enough cards."""
+    dealt_cards = []
 
     if num_dealing > len(deck):
-        return "Not enough cards in deck"
+        return None  # Return None instead of string for better error handling
 
     for i in range(num_dealing):
-        deal.append(deck.pop(0))
+        dealt_cards.append(deck.pop(0))
 
-    return deal
+    return dealt_cards
         
 def one_pair(deal):
     count = 0

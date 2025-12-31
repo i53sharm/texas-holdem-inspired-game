@@ -1,4 +1,8 @@
 import pytest
+import sys
+import os
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
+
 from main_wo_files import initialize_game, user_bet, round, load_high_scores
 import deck
 
@@ -118,7 +122,9 @@ def test_round_multiple_rounds_conservation():
     assert result3[0] + result3[1] == 200
 
 def test_load_high_scores():
-    with open("poker_results.txt", "w") as f:
+    import os
+    poker_file = os.path.join(os.path.dirname(os.path.dirname(__file__)), "poker_results.txt")
+    with open(poker_file, "w") as f:
         f.write("Alice,150\n")
         f.write("Bob,200\n")
         f.write("Charlie,100\n")
